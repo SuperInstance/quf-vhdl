@@ -1,0 +1,31 @@
+{
+  "header": {
+    "quf.version": "v1",
+    "cell_count": 2,
+    "edge_count": 3,
+    "route_count": 2,
+    "edge.k": 8,
+    "tick_period": 4,
+    "quant.dials": "Q1.15",
+    "quant.edges": "Q1.15",
+    "quant.routing": "u8",
+    "align": 32
+  },
+  "dials": [
+    [64, 16, 1, 1, 4, 16384, 1, 128, 1, 0, 8, 0, 0, 0, 0, 0],
+    [64, 16, 1, 1, 4, 16384, 1, 128, 1, 0, 8, 0, 0, 0, 0, 0]
+  ],
+  "edges": [
+    {"src": 0, "dst": 1, "mode": 0, "slot": 0, "base": 16384, "wh": 0, "age": 100, "buckets": [1,2,3,4,5,6,7,8]},
+    {"src": 1, "dst": 0, "mode": 0, "slot": 0, "base": 16384, "wh": 0, "age": 100, "buckets": [8,7,6,5,4,3,2,1]},
+    {"src": 0, "dst": 1, "mode": 0, "slot": 1, "base": 8192,  "wh": 0, "age": 50,  "buckets": [0,0,0,0,1,1,1,1]}
+  ],
+  "routing": [
+    {"dst": 0, "via": 0},
+    {"dst": 1, "via": 1}
+  ],
+  "ticks": {
+    "tpw": 4,
+    "phases": [0, 0]
+  }
+}
