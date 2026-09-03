@@ -83,6 +83,20 @@ python3 tools/vhdl_quf.py info my_quilt.quf
 # OK: 576 bytes (or FAIL: ['E7', ...])
 ```
 
+### Load a QUF in Python
+
+```python
+import sys
+sys.path.insert(0, "../../quilt-timesfm")
+from quf_v2 import loads
+qf = loads(open("my_quilt.quf", "rb").read())
+print(f"cells={qf.cell_count}, edges={qf.edge_count}, hash=0x{qf.state_hash():016x}")
+```
+
+The Python QUF reader (`quilt-timesfm/quf_v2.py`) is bit-exact with
+this VHDL reference. A QUF written by either substrate can be loaded
+by the other with the same FNV-1a 64-bit state hash.
+
 ### Generate a VHDL testbench init block
 
 ```bash
