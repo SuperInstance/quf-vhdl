@@ -3,6 +3,7 @@
 # Targets:
 #   make selftest    -- run the Python reference self-test
 #   make byte-exact  -- run the Verilog <-> VHDL byte-exactness test
+#   make canary      -- compute the canary hash in GHDL
 #   make all         -- run all checks
 #   make clean       -- remove generated artifacts
 #
@@ -14,7 +15,7 @@
 QUILT_VERILOG ?= ../quilt-verilog
 VHDL_FILES    := $(wildcard rtl/*.vhdl) $(wildcard tb/*.vhdl)
 
-.PHONY: all selftest byte-exact clean ghdl nvc sim
+.PHONY: all selftest byte-exact canary clean ghdl nvc sim
 
 all: selftest byte-exact
 
@@ -23,6 +24,11 @@ selftest:
 
 byte-exact:
 	@./sim/run_byte_exact.sh
+
+canary:
+	@ghdl -a --std=08 rtl/quf_types.vhdl tb/tb_canary.vhdl
+	@ghdl -e --std=08 tb_canary
+	@ghdl -r --std=08 tb_canary
 
 # VHDL simulation -- prefer GHDL, fall back to NVC
 ghdl:
@@ -60,5 +66,5 @@ sim: ghdl
 clean:
 	@find . -name "*.cf" -delete 2>/dev/null || true
 	@find . -name "*.o" -delete 2>/dev/null || true
-	@rm -f *.quf *.hex 2>/dev/null || true
+	@rm -f tb_canary *.quf *.hex 2>/dev/null || true
 	@echo "cleaned"

@@ -111,16 +111,9 @@ package quf_types is
   -- In VHDL, the unsigned type gives us the algebra for free; the body
   -- is a single line of numeric_std.
   function fnv1a_step (h : unsigned(63 downto 0);
-                       b : unsigned(7 downto 0)) return unsigned is
-    variable v : unsigned(63 downto 0) := h xor x"00000000000000" & b;
-  begin
-    return v * FNV_PRIME;
-  end function;
+                       b : unsigned(7 downto 0)) return unsigned;
 
-  function fnv1a_init return unsigned is
-  begin
-    return FNV_OFFSET;
-  end function;
+  function fnv1a_init return unsigned;
 
   ---------------------------------------------------------------------------
   -- QUF constants (mirror of tools/quf.py)
@@ -164,3 +157,20 @@ package quf_types is
   constant E_BAD_VALUE_TYPE  : unsigned(7 downto 0) := x"12";  -- E18
 
 end package;
+
+package body quf_types is
+
+  function fnv1a_step (h : unsigned(63 downto 0);
+                       b : unsigned(7 downto 0)) return unsigned is
+    variable v : unsigned(63 downto 0) := h xor resize(b, 64);
+  begin
+    -- numeric_std "*" returns 128 bits; keep the low 64 (mod 2^64)
+    return resize(v * FNV_PRIME, 64);
+  end function;
+
+  function fnv1a_init return unsigned is
+  begin
+    return FNV_OFFSET;
+  end function;
+
+end package body;
